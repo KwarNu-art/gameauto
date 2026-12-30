@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0f1a">
+  <title>Mytel AutoPlay Engine Pack</title>
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --surface: #121a2b;
+      --surface2: #182234;
+      --border: rgba(255,255,255,0.08);
+      --text: #eef2f8;
+      --text2: #8b9cb3;
+      --accent: #2dd4a0;
+      --accent-soft: rgba(45,212,160,0.14);
+      --warn: #f5a623;
+      --danger: #ff6b8a;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 13.5px;
+      color: var(--text2);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-size: 14px;
+      font-weight: 650;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h2 span {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 20px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card p, .card li {
+      font-size: 13px;
+      color: var(--text2);
+      margin-bottom: 6px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin: 8px 0;
+    }
+
+    .warn {
+      border-color: rgba(245, 166, 35, 0.35);
+      background: rgba(245, 166, 35, 0.06);
+    }
+
+    .warn h2 { color: var(--warn); }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface2);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .file-row .name {
+      font-size: 13px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .file-row .size {
+      font-size: 11px;
+      color: var(--text2);
+    }
+
+    .file-row a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #06281c;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn.secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .code {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #c9d1d9;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    .step {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-body {
+      flex: 1;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+
+    .step-body span {
+      font-size: 12.5px;
+      color: var(--text2);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <h1>AutoPlay Engine Pack</h1>
+      <p>APK ထဲက Auto-Play scripts တွေကို ထုတ်ယူထားပါတယ်</p>
+    </header>
+
+    <!-- Important warning -->
+    <div class="card warn">
+      <h2>⚠ အရေးကြီး မှတ်ချက်</h2>
+      <p>
+        ဒီ AutoPlay scripts တွေက <strong>game page ထဲကို inject</strong> လုပ်မှ အလုပ်လုပ်ပါတယ်။
+        Cocos Creator game ရဲ့ internal component တွေကို ဖတ်ပြီး tap လုပ်တာမို့၊
+        သီးခြား HTML တစ်ခုထဲမှာ ထည့်ရုံနဲ့ အလုပ်မလုပ်ပါ။
+      </p>
+      <p style="margin-top:8px">
+        APK က WebView ထဲမှာ game site ကို load လုပ်ပြီး ဒီ script တွေကို 
+        <strong>same-origin</strong> အနေနဲ့ inject လုပ်တာပါ။ Browser မှာ iframe ကနေ 
+        တခြား domain ထဲကို script inject လို့ မရပါ (browser security)။
+      </p>
+    </div>
+
+    <!-- Extracted files -->
+    <div class="card">
+      <h2>ထုတ်ယူထားသော Engine Files <span>7 files</span></h2>
+      <p>APK assets/ ထဲက မူရင်း JS တွေပါ။ Download လုပ်ပြီး သုံးနိုင်ပါတယ်။</p>
+
+      <div class="file-list">
+        <div class="file-row">
+          <div>
+            <div class="name">mytel_sheep_panel.js</div>
+            <div class="size">79.3 KB • Mytel Sheep / Sheep Block AutoPlay</div>
+          </div>
+          <a href="autoplay_engine/mytel_sheep_panel.js" download>Download</a>
+        </div>
+
+        <div class="file-row">
+          <div>
+            <div class="name">mathmatch_panel.js</div>
+            <div class="size">43.8 KB • Math Match AutoPlay</div>
+          </div>
+          <a href="autoplay_engine/mathmatch_panel.js" download>Download</a>
+        </div>
+
+        <div class="file-row">
+          <div>
+            <div class="name">mathquest_panel.js</div>
+            <div class="size">35.0 KB • Math Quest AutoPlay</div>
+          </div>
+          <a href="autoplay_engine/mathquest_panel.js" download>Download</a>
+        </div>
+
+        <div class="file-row">
+          <div>
+            <div class="name">safegrid_panel.js</div>
+            <div class="size">41.0 KB • Safe Grid (Minesweeper) AutoPlay</div>
+          </div>
+          <a href="autoplay_engine/safegrid_panel.js" download>Download</a>
+        </div>
+
+        <div class="file-row">
+          <div>
+            <div class="name">sb_bridge.js</div>
+            <div class="size">3.8 KB • SheepBlock API Bridge</div>
+          </div>
+          <a href="autoplay_engine/sb_bridge.js" download>Download</a>
+        </div>
+
+        <div class="file-row">
+          <div>
+            <div class="name">diag.js</div>
+            <div class="size">3.4 KB • Diagnostic / Logging</div>
+          </div>
+          <a href="autoplay_engine/diag.js" download>Download</a>
+        </div>
+
+        <div class="file-row">
+          <div>
+            <div class="name">sh_hook.js</div>
+            <div class="size">1.2 KB • XHR / Fetch Hook</div>
+          </div>
+          <a href="autoplay_engine/sh_hook.js" download>Download</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- How the engines work -->
+    <div class="card">
+      <h2>Engine တွေ ဘယ်လို အလုပ်လုပ်သလဲ</h2>
+      <ul>
+        <li><strong>mytel_sheep_panel.js</strong> — Sheep Block board ကို scan → winning plan ရှာ → human-like speed နဲ့ tap</li>
+        <li><strong>mathmatch_panel.js</strong> — Number tiles (same or sum=10) ကို pair လုပ်ပေး</li>
+        <li><strong>mathquest_panel.js</strong> — Math Quest mode အတွက်</li>
+        <li><strong>safegrid_panel.js</strong> — Minesweeper-style Safe Grid အတွက်</li>
+        <li><strong>sb_bridge.js</strong> — sheepblock.com API တွေကို proxy / bridge</li>
+      </ul>
+      <p style="margin-top:8px">
+        Script တွေက <code>cc.director</code>, game view components, tile components တွေကို 
+        ရှာပြီး game ရဲ့ ကိုယ်ပိုင် touch handler တွေကို ခေါ်ပါတယ်။ 
+        ဒါကြောင့် “played by a person” လို့ server က မှတ်ပါတယ်။
+      </p>
+    </div>
+
+    <!-- How to use -->
+    <div class="card">
+      <h2>Browser မှာ သုံးနည်း (အမှန်တရား)</h2>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Game site ကို တိုက်ရိုက် ဖွင့်ပါ</strong>
+          <span>ဥပမာ https://app.sheepblock.com/ သို့မဟုတ် https://mathmatch.com.mm/</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Script ကို inject လုပ်ပါ</strong>
+          <span>
+            Browser DevTools (F12) → Console မှာ panel script တစ်ခုလုံးကို paste လုပ်ပြီး Enter နှိပ်ပါ။
+            သို့မဟုတ် Tampermonkey / Violentmonkey userscript အဖြစ် သုံးပါ။
+          </span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Panel UI ပေါ်လာရင် Start နှိပ်ပါ</strong>
+          <span>Script က ကိုယ်ပိုင် floating panel တည်ဆောက်ပြီး Auto Play ခလုတ် ပေးပါတယ်။</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Console inject example -->
+    <div class="card">
+      <h2>Console Inject ဥပမာ</h2>
+      <p>Game page ပေါ်ရောက်ပြီးမှ DevTools Console မှာ လုပ်ပါ:</p>
+      <div class="code">// 1. Panel script တစ်ခုလုံးကို copy လုပ်ပါ (ဥပမာ mytel_sheep_panel.js)
+// 2. Console မှာ paste လုပ်ပြီး Enter
+// 3. Panel ပေါ်လာရင် Start / Auto ခလုတ်ကို နှိပ်ပါ
+
+// Script က window.__MYTEL_SHEEP_PANEL_RUNNING စတဲ့ flag တွေနဲ့
+// ထပ်မံ မ run အောင် ကာကွယ်ထားပါတယ်။</div>
+    </div>
+
+    <!-- Why pure HTML injection fails -->
+    <div class="card">
+      <h2>ဘာကြောင့် HTML တစ်ခုထဲမှာ ထည့်ရုံနဲ့ မရသလဲ</h2>
+      <ul>
+        <li>Browser က <strong>cross-origin iframe</strong> ထဲကို parent page ကနေ script inject လို့ မပေးပါ</li>
+        <li>Game တွေက တခြား domain (sheepblock.com, mathmatch.com.mm) မှာ ရှိပါတယ်</li>
+        <li>APK က WebView ဖြစ်လို့ same-process ထဲမှာ inject လို့ ရပါတယ်</li>
+        <li>Panel တွေက Cocos runtime (<code>cc</code> object) ရှိမှ အလုပ်လုပ်ပါတယ်</li>
+      </ul>
+    </div>
+
+    <!-- Download all note -->
+    <div class="card">
+      <h2>ဖိုင်အားလုံး တည်နေရာ</h2>
+      <p>
+        Engine files အားလုံးကို <code>autoplay_engine/</code> folder ထဲမှာ ထားပေးထားပါတယ်။
+        အပေါ်က Download ခလုတ်တွေနဲ့ တစ်ခုချင်း ဆွဲယူနိုင်ပါတယ်။
+      </p>
+      <p style="margin-top:8px;font-size:12px;color:var(--text2)">
+        Folder path: <code>/home/workdir/artifacts/autoplay_engine/</code>
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
